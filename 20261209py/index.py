@@ -3,8 +3,8 @@ import network
 import socket
 import time
 
-SSID = "DW2F2G"
-PASSWORD = "00110055"
+SSID = "DW2F2G" #무선 네트워크 접속 용 SSID
+PASSWORD = "00110055" #무선 네트워크 접속 용 비밀번호
 DEBOUNCE_MS = 20
 
 levels = [0, 0.1, 0.3, 0.6, 0.9]
