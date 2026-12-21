@@ -3,8 +3,8 @@ from machine import Pin, PWM, Timer
 
 NAME = "CAM-DW201-이대영"                         
 btn = Pin(0, Pin.IN, Pin.PULL_UP)               
-flash = PWM(Pin(4), freq=1000, duty=0)          
-red = Pin(33, Pin.OUT, value=1)                                                   
+flash = PWM(Pin(42), freq=1000, duty=0)          
+red = Pin(46, Pin.OUT, value=1)                                                   
 
 UART = bluetooth.UUID("6E400001-B5A3-F393-E0A9-E50E24DCCA9E")
 TX = (bluetooth.UUID("6E400003-B5A3-F393-E0A9-E50E24DCCA9E"), bluetooth.FLAG_NOTIFY)
@@ -108,10 +108,11 @@ try:
             
 except KeyboardInterrupt:
     tmr.deinit()
+    ble.irq(None)
     flash.duty(0)
     flash.deinit()
     ble.gap_advertise(None)
     ble.active(False)
-    red.value(1)
+    red.value(0)
     print("정지")
 
